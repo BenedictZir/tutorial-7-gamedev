@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://chhiye1r3mxyd"]
+
+[ext_resource type="PackedScene" uid="uid://dux70gsmw7ob" path="res://scenes/world_1.tscn" id="1_014kd"]
+[ext_resource type="PackedScene" uid="uid://bjvvc4yryfqdq" path="res://scenes/player.tscn" id="2_bswci"]
+[ext_resource type="PackedScene" uid="uid://ovs3xsf27gl8" path="res://scenes/area_trigger.tscn" id="3_rus8k"]
+[ext_resource type="Script" uid="uid://bo617dlxqnyaj" path="res://scripts/area_trigger.gd" id="4_5xbjy"]
+[ext_resource type="PackedScene" uid="uid://c03ywfw432hii" path="res://scenes/collectable_item.tscn" id="5_4nkto"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_4nkto"]
+
+[node name="Level1" type="Node3D" unique_id=1219881521]
+
+[node name="World1" parent="." unique_id=509702761 instance=ExtResource("1_014kd")]
+
+[node name="Player" parent="." unique_id=1353256923 instance=ExtResource("2_bswci")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6896008, 0.40602064, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1777450795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.946846, 4.2810307, 0)
+light_energy = 16.0
+light_indirect_energy = 16.0
+light_size = 1.0
+omni_range = 4096.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1022240390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.71983, 0, 0)
+light_energy = 16.0
+light_indirect_energy = 16.0
+light_size = 1.0
+omni_range = 4096.0
+
+[node name="WinArea" parent="." unique_id=291118960 instance=ExtResource("3_rus8k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.776146, 0, 0.2093659)
+sceneName = "win_screen"
+
+[node name="CollectableItem" parent="." unique_id=377075240 instance=ExtResource("5_4nkto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.525368, 0.4307661, -0.21911716)
+
+[node name="LoseArea" type="Area3D" parent="." unique_id=1103046678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.935436, -2.2805367, 0)
+script = ExtResource("4_5xbjy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LoseArea" unique_id=628031416]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.5784111, -0.12523413, 0)
+shape = SubResource("WorldBoundaryShape3D_4nkto")
+
+[connection signal="body_entered" from="LoseArea" to="LoseArea" method="_on_body_entered"]

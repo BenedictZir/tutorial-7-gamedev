@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ovs3xsf27gl8"]
+
+[ext_resource type="Script" uid="uid://bo617dlxqnyaj" path="res://scripts/area_trigger.gd" id="1_q5v47"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xl315"]
+radius = 0.4916666
+
+[sub_resource type="SphereMesh" id="SphereMesh_xl315"]
+
+[node name="AreaTrigger" type="Area3D" unique_id=291118960]
+script = ExtResource("1_q5v47")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1647187357]
+shape = SubResource("SphereShape3D_xl315")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1257003330]
+mesh = SubResource("SphereMesh_xl315")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

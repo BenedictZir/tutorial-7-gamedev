@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://c03ywfw432hii"]
+
+[ext_resource type="Script" uid="uid://dhf4y36pe1tgn" path="res://scripts/collectable_item.gd" id="1_7u7jm"]
+[ext_resource type="Texture2D" uid="uid://d3gkisnr2t0q1" path="res://icon.png" id="1_cb4fd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyjmv"]
+size = Vector3(1.2235184, 1.0057983, 0.4515381)
+
+[node name="CollectableItem" type="Area3D" unique_id=377075240]
+script = ExtResource("1_7u7jm")
+item_icon = ExtResource("1_cb4fd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1542096869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0072898865, 0.00289917, -0.052593946)
+shape = SubResource("BoxShape3D_oyjmv")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=366828975]
+transform = Transform3D(1, 0, 0, 0, -0.036922805, 0.9993181, 0, -0.9993181, -0.036922805, -0.059728384, 0.22941983, 0.35665655)
+texture = ExtResource("1_cb4fd")
+
+[node name="Sprite3D4" type="Sprite3D" parent="." unique_id=712283861]
+transform = Transform3D(1, 0, 0, 0, -0.036922805, 0.9993181, 0, -0.9993181, -0.036922805, 0.022351503, -0.28745282, 0.38796163)
+texture = ExtResource("1_cb4fd")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=716070374]
+texture = ExtResource("1_cb4fd")
+
+[node name="Sprite3D3" type="Sprite3D" parent="." unique_id=795328977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.63722765)
+texture = ExtResource("1_cb4fd")
+
+[node name="Sprite3D5" type="Sprite3D" parent="." unique_id=258957249]
+transform = Transform3D(-0.005846858, 0, -0.9999829, 0, 1, 0, 0.9999829, 0, -0.005846858, -0.33750224, 0, 0.26320362)
+texture = ExtResource("1_cb4fd")
+
+[node name="Sprite3D6" type="Sprite3D" parent="." unique_id=1151435287]
+transform = Transform3D(-0.005846858, 0, -0.9999829, 0, 1, 0, 0.9999829, 0, -0.005846858, 0.2589054, 0, 0.32182074)
+texture = ExtResource("1_cb4fd")

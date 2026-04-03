@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://xyvp4fxomu13"]
+
+[ext_resource type="Texture2D" uid="uid://cxkmwk6kovf3" path="res://assets/Keanu.png" id="1_wv5lq"]
+
+[node name="WinScreen" type="Node3D" unique_id=1056854816]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1411971119]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1087259451]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_wv5lq")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dux70gsmw7ob"]
+
+[ext_resource type="PackedScene" uid="uid://cx5pdthn4458d" path="res://scenes/obj_lamp.tscn" id="1_5lqpt"]
+
+[node name="World1" type="Node3D" unique_id=509702761]
+
+[node name="ObjLamp" parent="." unique_id=97407785 instance=ExtResource("1_5lqpt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.250534, 0.64346313, 0.4970169)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1618935345]
+use_collision = true
+
+[node name="Room1" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1744424331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.178917, 3.1603088, 0.4970169)
+use_collision = true
+flip_faces = true
+size = Vector3(55.357834, 7.3206177, 12.804367)
+
+[node name="Hole" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1235710568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.952755, -2.3095655, 0.4887085)
+size = Vector3(11, 3.9920654, 14.488953)
+
+[node name="Room2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1284585611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.019714, 3.2508545, -1.4518433)
+flip_faces = true
+size = Vector3(105.86926, 7.501709, 35.192017)
+
+[node name="Bridge" type="CSGBox3D" parent="." unique_id=639991335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.1803, 0, 1.2489624)
+use_collision = true
+size = Vector3(6.8740845, 1, 3.4979248)

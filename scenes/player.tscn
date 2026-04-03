@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bjvvc4yryfqdq"]
+
+[ext_resource type="Script" uid="uid://h7dkec0fyxm7" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://d12pnofhcr4sx" path="res://scripts/interact_raycast.gd" id="2_g2els"]
+[ext_resource type="Script" uid="uid://c6p3iuso33ouu" path="res://scripts/player_inventory.gd" id="3_qhqgy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u8vuu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2els"]
+bg_color = Color(0.06943791, 0.29631007, 0.95167106, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=1353256923 groups=["Player"]]
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1566545170]
+shape = SubResource("CapsuleShape3D_u8vuu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=946305387]
+mesh = SubResource("CapsuleMesh_u8vuu")
+
+[node name="Head" type="Node3D" parent="." unique_id=125524637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9636128, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1431948353]
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=291577741]
+target_position = Vector3(0, 0, -1)
+collide_with_areas = true
+script = ExtResource("2_g2els")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2922885]
+
+[node name="EnergyLabel" type="Label" parent="HUD" unique_id=429592101]
+offset_left = 15.0
+offset_top = 14.0
+offset_right = 68.0
+offset_bottom = 37.0
+text = "Energy:"
+
+[node name="EnergyBar" type="ProgressBar" parent="HUD" unique_id=2029707592]
+offset_left = 15.0
+offset_top = 39.0
+offset_right = 184.0
+offset_bottom = 66.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_g2els")
+step = 0.001
+value = 100.0
+show_percentage = false
+
+[node name="Inventory" type="HBoxContainer" parent="HUD" unique_id=1302187788]
+offset_left = 15.0
+offset_top = 74.0
+offset_right = 359.0
+offset_bottom = 114.0
+script = ExtResource("3_qhqgy")
